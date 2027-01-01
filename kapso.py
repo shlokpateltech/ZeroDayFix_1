@@ -14,6 +14,7 @@ from flask import Flask, jsonify, request
 
 import menu
 import timetable as tt
+from google import genai
 
 app = Flask(__name__)
 
@@ -29,6 +30,26 @@ IST = timezone(timedelta(hours=5, minutes=30))
 DAYS = menu.DAYS
 session = requests.Session()
 _SEEN_MSG_IDS = OrderedDict()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+gemini_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
+
+def ask_gemini(user_msg):
+    if not gemini_client:
+        return "AI abhi configure nahi hai."
+    prompt = (
+        "Tum ABV-IIITM Gwalior ke BH2 hostel ke helpful WhatsApp assistant ho. "
+        "Short, friendly aur Hinglish me jawab do.\n"
+        f"User: {user_msg}"
+    )
+    try:
+        response = gemini_client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+        )
+        return response.text.strip()
+    except Exception as e:
+        print("Gemini Error:", e)
+        return "Sorry, abhi jawab dene me dikkat aa rahi hai. Thodi der baad try karein."
 
 
 def _load_user_batches():
@@ -284,7 +305,7 @@ def get_reply(user_text, sender="default"):
     if re.search(r"\b(kab|milega|milegi|banega|banegi|kya hai|menu)\b", low) and not has_tt_word:
         return "Yeh item abhi BH2 weekly mess menu me nahi mila 😅\nSpelling check karo ya `aaj` / `menu` likh ke poora menu dekh lo."
 
-    return "Samajh nahi aaya 😅\n\n" + help_text()
+    return ask_gemini(raw)
 
 
 # ---- Kapso Webhook Parser & Sender ----
