@@ -1,0 +1,10 @@
+# BH2 mess menu
+MENU = {
+    "monday": "BH2 Mess - Monday\n\nBreakfast (8:15-10:00 AM): Poha, Namkeen, Jalebi, Omlette\n\nLunch (12:30-2:00 PM): Mix Veg Dry, Moong Daal, Fryums\n\nSnacks (5:30-6:30 PM): Fry Idli, Tea\n\nDinner (7:30-9:00 PM): Aloo Paratha, Curd, Veg Biryani, Tomato Chutney",
+    "tuesday": "BH2 Mess - Tuesday\n\nBreakfast (8:15-10:00 AM): Paneer Bhurji, Paratha, Namkeen Daliya\n\nLunch (12:30-2:00 PM): Bedai, Chole, Rice, Kaddu, Chaas, Papad\n\nSnacks (5:30-6:30 PM): Stuffed Sandwich (1 pc), Tea\n\nDinner (7:30-9:00 PM): Arhar Dal, Seasonal Veg, Rice, Ice Cream",
+    "wednesday": "BH2 Mess - Wednesday\n\nBreakfast (8:15-10:00 AM): Mendu Vada/Idli, Coconut Chutney, Sambar, Boiled Egg\n\nLunch (12:30-2:00 PM): Kofta, Chana Daal, Fryums, Curd\n\nSnacks (5:30-6:30 PM): Noodles, Rooh Afza\n\nDinner (7:30-9:00 PM): Butter Paneer Masala, Black Masoor, Rice",
+    "thursday": "BH2 Mess - Thursday\n\nBreakfast (8:15-10:00 AM): Uttapam, Sambhar, Nariyal Chutney\n\nLunch (12:30-2:00 PM): Aloo Matar, Veg Raita, Mix Dal, Papad\n\nSnacks (5:30-6:30 PM): Samosa (1 pc), Tea\n\nDinner (7:30-9:00 PM): Mix Veg, Dal Tadka, Jeera Rice, Boondi Ladoo",
+    "friday": "BH2 Mess - Friday\n\nBreakfast (8:15-10:00 AM): Aloo Sabji, Egg Bhurji, Paratha, Sprouts\n\nLunch (12:30-2:00 PM): Rajma Masala, Gobi Matar, Curd, Fryums\n\nSnacks (5:30-6:30 PM): Pav Bhaji (2 pc), Coffee\n\nDinner (7:30-9:00 PM): Egg Masala, Kabuli Chana, Gulab Jamun",
+    "saturday": "BH2 Mess - Saturday\n\nBreakfast (8:15-10:00 AM): Dosa, Sambar, Coconut Chutney, Boiled Egg\n\nLunch (12:30-2:00 PM): Kadi Pakoda, Aloo Chana, Papad\n\nSnacks (5:30-6:30 PM): Dhokla (2 pc), Tea\n\nDinner (7:30-9:00 PM): Paneer Do Pyaaza, Arhar Dal/Sambhar, Gajar Halwa/Moong Dal Halwa",
+    "sunday": "BH2 Mess - Sunday\n\nBreakfast (8:15-10:00 AM): Moong Daal Chilla (3 pc), Coconut/Green Chutney, Sprouts, Boiled Egg, Ketchup\n\nLunch (12:30-2:00 PM): Chhole Bhature, Aloo Jeera, Boondi Raita, Fryums\n\nSnacks (5:30-6:30 PM): Manchurian (4 pc), Nimbu Pani\n\nDinner (7:30-9:00 PM): Aloo Soyabean/Masala Bhindi, Daal Fry, Jeera Rice"
+}
