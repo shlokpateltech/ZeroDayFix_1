@@ -1,5 +1,5 @@
 """
-CampusIQ WhatsApp Bot Server (Flask + Kapso Sandbox)
+CampusAI WhatsApp Bot Server (Flask + Kapso Sandbox)
 ABV-IIITM Gwalior — BH2 Mess Menu + Timetable + Smart Hinglish Router
 """
 
@@ -33,11 +33,15 @@ _SEEN_MSG_IDS = OrderedDict()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 gemini_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
+BOT_NAME = "CampusAI"
+
+
 def ask_gemini(user_msg):
     if not gemini_client:
         return "AI abhi configure nahi hai."
     prompt = (
-        "Tum ABV-IIITM Gwalior ke BH2 hostel ke helpful WhatsApp assistant ho. "
+        f"Tum {BOT_NAME} ho — ABV-IIITM Gwalior ke BH2 hostel ke helpful WhatsApp assistant "
+        "(Kapso ke naam se mat bulana; apna naam CampusAI batao). "
         "Short, friendly aur Hinglish me jawab do.\n"
         f"User: {user_msg}"
     )
@@ -150,7 +154,7 @@ def help_text():
     samples = tt.get_sample_batches(2)
     ex_b = samples[0] if samples else "IMT - II"
     return (
-        "👋 *CampusIQ — ABV-IIITM Gwalior*\n"
+        f"👋 *{BOT_NAME} — ABV-IIITM Gwalior*\n"
         "Simple English ya Hinglish me kuch bhi pooch lo:\n\n"
         "🍽️ *BH2 Mess*\n"
         "• `aaj` / `kal` / `abhi` / `next`\n"
@@ -308,7 +312,7 @@ def get_reply(user_text, sender="default"):
     return ask_gemini(raw)
 
 
-# ---- Kapso Webhook Parser & Sender ----
+# ---- CampusAI Webhook Parser & Sender ----
 def _is_duplicate(msg_id):
     if not msg_id:
         return False
@@ -453,7 +457,7 @@ def test_route():
 @app.route("/", methods=["GET"])
 def home():
     return jsonify({
-        "status": "CampusIQ running",
+        "status": f"{BOT_NAME} running",
         "batches_loaded": len(tt.TIMETABLE),
         "subjects_loaded": len(tt.SUBJECTS),
         "faculty_loaded": len(tt.FACULTY),
